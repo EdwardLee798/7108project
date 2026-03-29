@@ -1,0 +1,6 @@
+transaction_type,anomaly_count,fraud_count,flagged_fraud_count
+PAYMENT,2151388,0,0
+CASH_OUT,2004167,163,0
+CASH_IN,1399281,0,0
+TRANSFER,513679,4097,16
+DEBIT,14189,0,0

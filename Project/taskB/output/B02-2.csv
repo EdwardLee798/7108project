@@ -1,0 +1,2 @@
+account_id,out_degree,outgoing_transactions,total_amount,avg_amount,min_amount,max_amount,fraud_count,flagged_fraud_count
+C2098525306,3,3,378102.22,126034.07333333333,47883.62,280613.05,0,0
