@@ -67,10 +67,11 @@ Note: the raw CSV is not included in this repository. Please download it and pla
 
 ### Step D. Run Task E analysis
 
-1. Run [Project/taskE/taskE01_transaction_spike.cypher](Project/taskE/taskE01_transaction_spike.cypher) and export incoming/outgoing CSVs.
-2. Edit paths in [Project/taskE/taskE01_transaction_spike.py](Project/taskE/taskE01_transaction_spike.py) to your local files.
-3. Run the script to generate spike results.
-4. For fraud timeline plotting, use [Project/taskB/taskE03_fraud_timeline_plot.py](Project/taskB/taskE03_fraud_timeline_plot.py) with [Project/taskE/E03_fraud_timeline.csv](Project/taskE/E03_fraud_timeline.csv).
+1. **(E01)** Run [Project/taskE/taskE01_transaction_spike.cypher](Project/taskE/taskE01_transaction_spike.cypher) and export the results as `taskE01_outgoing.csv` and `taskE01_incoming.csv`.
+2. **(E01)** Edit paths in [Project/taskE/taskE01_transaction_spike.py](Project/taskE/taskE01_transaction_spike.py) to your local files, then run the script to generate spike results.
+3. **(E02)** Run [Project/taskE/taskE02_balance_anomaly.cypher](Project/taskE/taskE02_balance_anomaly.cypher) and export anomaly records.
+4. **(E03)** Run [Project/taskE/taskE03_fraud_timeline.cypher](Project/taskE/taskE03_fraud_timeline.cypher) and export timeline CSVs.
+5. **(E03)** For fraud timeline plotting, use [Project/taskE/taskE03_fraud_timeline_plot.py](Project/taskE/taskE03_fraud_timeline_plot.py) with [Project/taskE/output/taskE03_fraud_timeline.csv](Project/taskE/output/taskE03_fraud_timeline.csv).
 
 Important: current Python scripts contain Windows absolute paths in the source code; update them before execution.
 
@@ -104,12 +105,21 @@ Important: current Python scripts contain Windows absolute paths in the source c
 
 ### Task E: Temporal analysis
 
-- Transaction spike extraction query: [Project/taskE/taskE01_transaction_spike.cypher](Project/taskE/taskE01_transaction_spike.cypher)
-- Spike analysis script: [Project/taskE/taskE01_transaction_spike.py](Project/taskE/taskE01_transaction_spike.py)
-- Fraud timeline data and plot:
-	- [Project/taskE/E03_fraud_timeline.csv](Project/taskE/E03_fraud_timeline.csv)
-	- [Project/taskE/E03_fraud_timeline.png](Project/taskE/E03_fraud_timeline.png)
-	- [Project/taskB/taskE03_fraud_timeline_plot.py](Project/taskB/taskE03_fraud_timeline_plot.py)
+- **E01 — Transaction spike detection:**
+	- Cypher export query: [Project/taskE/taskE01_transaction_spike.cypher](Project/taskE/taskE01_transaction_spike.cypher)
+	- Python spike analysis script: [Project/taskE/taskE01_transaction_spike.py](Project/taskE/taskE01_transaction_spike.py)
+	- Results: [Project/taskE/output/taskE01_outgoing.csv](Project/taskE/output/taskE01_outgoing.csv), [Project/taskE/output/taskE01_incoming.csv](Project/taskE/output/taskE01_incoming.csv)
+	- Top spike accounts: [Project/taskE/output/taskE01_outgoing_spikes.csv](Project/taskE/output/taskE01_outgoing_spikes.csv), [Project/taskE/output/taskE01_incoming_spikes.csv](Project/taskE/output/taskE01_incoming_spikes.csv)
+- **E02 — Balance anomaly detection:**
+	- Cypher query: [Project/taskE/taskE02_balance_anomaly.cypher](Project/taskE/taskE02_balance_anomaly.cypher)
+	- Detailed anomaly records: [Project/taskE/output/taskE02_detailed_anomaly_records.csv](Project/taskE/output/taskE02_detailed_anomaly_records.csv)
+	- Summary by transaction type: [Project/taskE/output/taskE02_summary_transaction_type.csv](Project/taskE/output/taskE02_summary_transaction_type.csv)
+- **E03 — Fraud activity timeline:**
+	- Cypher queries (fraud counts per step + account activity span): [Project/taskE/taskE03_fraud_timeline.cypher](Project/taskE/taskE03_fraud_timeline.cypher)
+	- Python plot script: [Project/taskE/taskE03_fraud_timeline_plot.py](Project/taskE/taskE03_fraud_timeline_plot.py)
+	- Timeline data: [Project/taskE/output/taskE03_fraud_timeline.csv](Project/taskE/output/taskE03_fraud_timeline.csv), [Project/taskE/output/taskE03_flagged_timeline.csv](Project/taskE/output/taskE03_flagged_timeline.csv)
+	- Account activity span: [Project/taskE/output/taskE03_account_activity.csv](Project/taskE/output/taskE03_account_activity.csv)
+	- Timeline chart: [Project/taskE/output/taskE03_fraud_timeline.png](Project/taskE/output/taskE03_fraud_timeline.png)
 
 ## 7) Deliverables in This Repository
 
@@ -119,4 +129,3 @@ Aligned with assignment deliverables:
 - Query collection: [Project/taskB](Project/taskB), [Project/taskC](Project/taskC), [Project/taskD](Project/taskD), [Project/taskE](Project/taskE)
 - Visualization outputs: [Project/taskB/output](Project/taskB/output), [Project/taskC](Project/taskC), [Project/taskE](Project/taskE)
 - Algorithm/temporal outputs: CSV/PNG files under [Project/taskD](Project/taskD) and [Project/taskE](Project/taskE)
-- Assignment/report references: [scripts](scripts)

@@ -1,2 +1,8 @@
 # Ignore assignment/docs folder
 /scripts/
+7108_project_report.pdf
+team.txt
+
+# macOS system files
+.DS_Store
+**/.DS_Store
